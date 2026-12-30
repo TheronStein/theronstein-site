@@ -1,0 +1,787 @@
+{
+  "name": "Theron Steinbrecher",
+  "title": "Technical Support Specialist",
+  "location": "Nashville, MI",
+  "email": "Theron.Stein@gmail.com",
+  "summary": "I troubleshoot Linux and Windows systems for healthcare, government and hosting customers. I’ve diagnosed hospital camera outages over SSH, handled 30+ daily support requests for county staff and documented fixes for other technicians. I also build Linux tools in Go and Python.",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/TheronStein"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/TheronStein"
+    }
+  ],
+  "jobs": [
+    {
+      "company": "Robert Half",
+      "title": "Medical Records Retrieval",
+      "location": "Remote · Nashville, MI",
+      "client": "Optum",
+      "dates": "Oct 2026 – Present",
+      "bullets": [
+        "Contact provider offices to locate medical records for the requested dates of service.",
+        "Verify contact information and confirm whether each practice accepts requests by fax or through a portal.",
+        "Log responses and follow up with providers on outstanding chart requests."
+      ]
+    },
+    {
+      "company": "Rex Staffing",
+      "title": "Server Repair Technician",
+      "location": "Grapevine, TX",
+      "client": "",
+      "dates": "Jul 2026 – Sep 2026",
+      "bullets": [
+        "Ran server stress tests to isolate hardware failures and recorded symptoms, test results and replacement parts.",
+        "Disassembled and rebuilt GPUs, replacing components and coordinating repairs with motherboard and quality control teams."
+      ]
+    },
+    {
+      "company": "GTS Technology Solutions",
+      "title": "Lead Field Technician",
+      "location": "Irving, TX",
+      "client": "",
+      "dates": "Jul 2026 – Aug 2026",
+      "bullets": [
+        "Replaced desktops at Dallas College, securely removed drives and connected new systems to power and the campus network.",
+        "Matched service tags to packing slips to verify each hardware delivery."
+      ]
+    },
+    {
+      "company": "CareView",
+      "title": "Technical Support Agent",
+      "location": "Lewisville, TX",
+      "client": "",
+      "dates": "Feb 2025 – Jun 2026",
+      "bullets": [
+        "Diagnosed hospital camera outages over SSH by checking Linux logs, service status and network connectivity.",
+        "Documented symptoms and test results in Zendesk for engineering escalations while following HIPAA procedures.",
+        "Wrote script to track camera controller uptime and recurring disconnects."
+      ]
+    },
+    {
+      "company": "TEKsystems",
+      "title": "Technical Support Specialist",
+      "location": "Irving, TX",
+      "client": "",
+      "dates": "Nov 2023 – Nov 2024",
+      "bullets": [
+        "Handled 30+ support requests a day for the County of San Diego, troubleshooting Microsoft 365 and county applications.",
+        "Provisioned Active Directory accounts, assigned security groups and used LAPS to manage local administrator passwords.",
+        "Reorganized the county knowledge base and cross-linked articles so technicians could find related Microsoft 365 fixes."
+      ]
+    },
+    {
+      "company": "Solai & Cameron",
+      "title": "Helpdesk Support Agent",
+      "location": "Richardson, TX",
+      "client": "",
+      "dates": "Jul 2023 – Nov 2023",
+      "bullets": [
+        "Guided field technicians through point-of-sale installations and batch updates at TJ Maxx stores using Citrix, VNC and Remote Desktop.",
+        "Tracked hardware, software and network incidents in ServiceNow and coordinated technician visits and replacement equipment."
+      ]
+    },
+    {
+      "title": "Food Service & Retail",
+      "dates": "2015 – 2023",
+      "roles": [
+        {
+          "company": "Highland Springs Retirement Community",
+          "title": "Prep Cook",
+          "dates": "2022 – 2023",
+          "bullets": [
+            "Prepared salads, soups and side dishes for residents.",
+            "Handled pantry service and sanitized kitchen equipment and work surfaces."
+          ]
+        },
+        {
+          "company": "CC Young",
+          "title": "Cook",
+          "dates": "2023",
+          "bullets": [
+            "Grilled beef, chicken and fish entrées.",
+            "Stored ingredients and rotated stock to reduce spoilage."
+          ]
+        },
+        {
+          "company": "Houlihan’s",
+          "title": "Line Cook",
+          "dates": "2021 – 2022",
+          "bullets": [
+            "Worked the fryer and pantry stations, timing dishes so orders went out together.",
+            "Prepared ingredients and restocked supplies between rushes."
+          ]
+        },
+        {
+          "company": "TW Restaurant Holder, LLC",
+          "title": "Kitchen Staff",
+          "dates": "2021",
+          "bullets": [
+            "Prepared menu items according to kitchen recipes.",
+            "Followed food handling and presentation standards during service."
+          ]
+        },
+        {
+          "company": "Logan’s Roadhouse",
+          "title": "Line Cook",
+          "dates": "2019 – 2021",
+          "bullets": [
+            "Prepared portions and side dishes for the fryer and expo stations.",
+            "Unloaded deliveries and organized stock for service."
+          ]
+        },
+        {
+          "company": "Cheddar’s",
+          "title": "Grill Cook",
+          "dates": "2020",
+          "bullets": [
+            "Prepared grilled orders to meet service times.",
+            "Monitored cooking temperatures and adjusted grills, ovens and broilers."
+          ]
+        },
+        {
+          "company": "Leo’s Lodge",
+          "title": "Grill Cook",
+          "dates": "2019 – 2020",
+          "bullets": [
+            "Prepared meat and vegetables for the flat top and broiler.",
+            "Cooked orders to customer specifications and dated and rotated refrigerated stock."
+          ]
+        },
+        {
+          "company": "Cracker Barrel",
+          "title": "Grill Cook",
+          "dates": "2018 – 2019",
+          "bullets": [
+            "Worked the flat top, egg grill, fryer and expo stations during busy shifts.",
+            "Coordinated special requests with servers before orders left the kitchen."
+          ]
+        },
+        {
+          "company": "Kroger",
+          "title": "Meat Cutter",
+          "dates": "2015 – 2018",
+          "bullets": [
+            "Cut steaks and roasts for the meat counter and filled customer orders.",
+            "Unloaded deliveries, rotated stock and closed the department."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Liquid Web",
+      "title": "Linux Support Administrator",
+      "location": "Lansing, MI",
+      "client": "",
+      "dates": "Nov 2014 – Mar 2015",
+      "bullets": [
+        "Helped customers troubleshoot dedicated and virtual Linux servers, from DNS and TLS to Apache, Nginx, MySQL and mail delivery.",
+        "Automated server maintenance and monitoring tasks with Bash, Python and Unix command-line tools."
+      ]
+    },
+    {
+      "company": "Wireless Developer Agency",
+      "title": "Web Developer",
+      "location": "East Lansing, MI",
+      "client": "",
+      "dates": "Feb 2013 – Nov 2014",
+      "bullets": [
+        "Built the front end for the Ford Developer Network migration from WordPress to ASP.NET MVC, using jQuery and AJAX to load JSON data.",
+        "Developed financial dashboards and a drag-and-drop category widget that remembered each user’s preferences."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "label": "Support & documentation",
+      "items": [
+        "Zendesk",
+        "ServiceNow",
+        "Jira",
+        "Incident escalation",
+        "Knowledge base management",
+        "HIPAA procedures"
+      ]
+    },
+    {
+      "label": "Operating systems",
+      "items": [
+        "Linux (Ubuntu, Debian, RHEL, NixOS)",
+        "Windows 10/11",
+        "Windows Server"
+      ]
+    },
+    {
+      "label": "Identity & productivity",
+      "items": [
+        "Active Directory",
+        "Group Policy",
+        "LAPS",
+        "Microsoft 365",
+        "Exchange",
+        "Teams",
+        "SharePoint",
+        "OneDrive"
+      ]
+    },
+    {
+      "label": "Hardware & deployment",
+      "items": [
+        "Server diagnostics",
+        "GPU repair",
+        "Stress testing",
+        "Desktop deployment",
+        "Asset verification"
+      ]
+    },
+    {
+      "label": "Networking & hosting",
+      "items": [
+        "TCP/IP",
+        "DNS",
+        "DHCP",
+        "TLS",
+        "SSH",
+        "RDP",
+        "VNC",
+        "Citrix",
+        "Nginx",
+        "Apache",
+        "systemd",
+        "Docker"
+      ]
+    },
+    {
+      "label": "Programming & data",
+      "items": [
+        "Go",
+        "Python",
+        "Bash",
+        "Lua",
+        "Git",
+        "SQL (SQLite, MySQL)",
+        "HTTP APIs",
+        "JSON",
+        "OAuth"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Linux web hosting",
+      "id": "hosting",
+      "bullets": [
+        "Deployed five Go sites with NixOS and systemd. Fixed a hostname routing error in Nginx and verified each site over HTTPS."
+      ]
+    },
+    {
+      "name": "Terminal workspace recovery",
+      "id": "workspaces",
+      "bullets": [
+        "Built a Go workspace picker that retains sessions during timeouts. Tested it with Python and two tmux servers using identical session names."
+      ]
+    },
+    {
+      "name": "Network diagnostics",
+      "id": "connections",
+      "bullets": [
+        "Matched TCP and UDP sockets to Linux processes in Go and stored connection history in SQLite. Tested IPv4 and IPv6 parsing with sample records."
+      ]
+    }
+  ],
+  "catalog": [
+    {
+      "id": "hosting",
+      "name": "Linux web hosting",
+      "category": "Linux systems",
+      "summary": "I host five Go websites on NixOS. When one address opened the wrong site, I traced the request through Nginx and corrected the routing.",
+      "approach": "I packaged each site as a separate systemd service. I gave each site an explicit hostname and changed the default route to reject unmatched requests. Each service runs under its own identity with limited write access.",
+      "check": "I checked the page content at the affected address, then verified all five services and their public HTTPS health checks. A successful status code alone would have missed the original problem.",
+      "tools": [
+        "NixOS",
+        "Nginx",
+        "systemd",
+        "Go",
+        "HTTPS"
+      ],
+      "examples": [
+        {
+          "scenario": "Preview address",
+          "outcome": "The page showed my portfolio at the requested address."
+        },
+        {
+          "scenario": "Five HTTPS health checks",
+          "outcome": "All five returned HTTP 200."
+        },
+        {
+          "scenario": "Unrecognized hostname",
+          "outcome": "Nginx returned HTTP 404 without serving an application."
+        }
+      ]
+    },
+    {
+      "id": "workspaces",
+      "name": "Terminal workspace recovery",
+      "category": "Desktop support",
+      "summary": "Two terminal servers can have sessions with the same name. I built a workspace picker that gets you back to the right one.",
+      "approach": "I use the server socket and session together to identify the destination. If a server takes too long to respond, the picker retains the last known sessions. A separate pane selector refuses stale entries when a pane has already closed.",
+      "check": "I tested timeouts, partial startup and closed panes. In a Python integration test, Kitty attached to the intended session and left its namesake on the other server untouched.",
+      "tools": [
+        "Go",
+        "Python",
+        "tmux",
+        "Kitty",
+        "Zsh"
+      ],
+      "examples": [
+        {
+          "scenario": "Two sessions named “art review”",
+          "outcome": "Only the session on the selected server received the connection."
+        },
+        {
+          "scenario": "Server timed out",
+          "outcome": "The previous session list stayed available."
+        },
+        {
+          "scenario": "Server confirmed offline",
+          "outcome": "The picker removed its sessions from the list."
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "name": "Network diagnostics",
+      "category": "Linux systems",
+      "summary": "I built a Linux diagnostic tool that shows which application opened a network connection and when it was last seen.",
+      "approach": "I matched TCP and UDP socket records from Linux’s /proc filesystem to open file descriptors. The collector records the process when permissions allow and keeps first and last observations in SQLite.",
+      "check": "I checked the parser with synthetic IPv4 and IPv6 records for both protocols, including a malformed row. The test verified the addresses, ports and socket identifiers.",
+      "tools": [
+        "Linux",
+        "Go",
+        "SQLite",
+        "TCP/IP"
+      ],
+      "examples": [
+        {
+          "scenario": "IPv4 loopback over TCP and UDP",
+          "outcome": "Parsed 127.0.0.1 and local port 443."
+        },
+        {
+          "scenario": "IPv6 loopback over TCP and UDP",
+          "outcome": "Parsed ::1 and local port 443."
+        },
+        {
+          "scenario": "Malformed row before valid data",
+          "outcome": "Skipped the bad row and kept the following socket record."
+        }
+      ]
+    },
+    {
+      "id": "cart",
+      "name": "Grocery shopping API",
+      "category": "Data & APIs",
+      "summary": "A shopper can build a cart from recipes, compare offers and send the list to a store. A lost response could add the same groceries twice.",
+      "approach": "I shared the catalog and cart between a terminal client and a local JSON API. I handled Kroger authorization through an OAuth callback and separated the cart write from requests that are safe to retry.",
+      "check": "Local tests simulated a declined login and a failed cart response. They checked that the client never replayed the write and rejected unexpected redirects in the Instacart handoff.",
+      "tools": [
+        "Go",
+        "HTTP",
+        "JSON",
+        "OAuth"
+      ],
+      "examples": []
+    },
+    {
+      "id": "hardware",
+      "name": "Hardware sensor logging",
+      "category": "Linux systems",
+      "summary": "I built a Linux logger to compare CPU, GPU and storage temperatures with clock speeds and power draw when investigating hardware problems.",
+      "approach": "Sensor numbers can change after a reboot. I look up devices by name, convert the raw readings to degrees Celsius and watts, and append timestamped samples to a daily CSV file. Readings above the configured threshold go into an alert log.",
+      "check": "I supplied simulated sensor readings in a temporary directory. The logger converted a GPU reading to 86 °C, recorded 55 watts and flagged only the GPU.",
+      "tools": [
+        "Linux",
+        "Bash",
+        "Hardware",
+        "CSV"
+      ],
+      "examples": []
+    },
+    {
+      "id": "terminal",
+      "name": "Shared terminal interface",
+      "category": "Developer tools",
+      "summary": "I built one interface library for 12 Go applications so keyboard controls, menus and forms behave consistently across tools.",
+      "approach": "I moved keyboard handling, layout and rendering into a shared Go module. Its renderer compares frames and redraws changed rows. Applications can share the same focus and scrolling behavior at different window sizes.",
+      "check": "I checked imports in all 12 applications and tested partial redraws, full refreshes, hidden form values and layouts at small terminal sizes.",
+      "tools": [
+        "Go",
+        "Linux",
+        "UI testing"
+      ],
+      "examples": []
+    },
+    {
+      "id": "migration",
+      "name": "Configuration data migration",
+      "category": "Data & APIs",
+      "summary": "I built a migration tool to move older settings into a new directory structure without losing edits already made on the destination machine.",
+      "approach": "The importer validates the source, converts TOML to JSON and updates known file references. It previews changes by default. When applying the plan, it creates new files and reports differences in existing ones.",
+      "check": "I tested a dry run and a repeat import with sample files. A local edit survived the second import. When I introduced malformed input, the tool stopped before writing any new files.",
+      "tools": [
+        "Python",
+        "TOML",
+        "JSON",
+        "Data validation"
+      ],
+      "examples": []
+    },
+    {
+      "id": "graph",
+      "name": "Search index maintenance",
+      "category": "Linux systems",
+      "summary": "An AI assistant’s search results fell behind its source database. I found the missing refresh schedule and automated the sync.",
+      "approach": "I kept SQLite as the source of truth and scheduled an hourly update to a Neo4j graph. I bundled the Python driver with Nix so a refresh can start without downloading dependencies. The timer catches up after sleep.",
+      "check": "I verified the timer was active and the service completed successfully. The sync filters expired records and merges entries by key so it can run again without creating duplicates.",
+      "tools": [
+        "Python",
+        "SQLite",
+        "Neo4j",
+        "systemd",
+        "Nix"
+      ],
+      "examples": []
+    },
+    {
+      "id": "save-dialog",
+      "name": "A safer Save As dialog",
+      "category": "Desktop support",
+      "summary": "I built a file picker that remembers the filename an application suggested while the user browses other folders.",
+      "approach": "I connected the Linux desktop file dialog to a dedicated Yazi profile. The picker checks whether the destination is writable and asks before replacing a file. The calling application still performs the save.",
+      "check": "I drove the actual picker in an isolated terminal and tested switching folders, renaming, unusual filename characters, overwrite confirmation and cancellation.",
+      "tools": [
+        "Linux",
+        "Lua",
+        "Bash",
+        "Yazi"
+      ],
+      "examples": []
+    },
+    {
+      "id": "sync",
+      "name": "Cross-device file recovery",
+      "category": "Data & APIs",
+      "summary": "A laptop and a phone can each have a newer version of the same game save. I built tools to detect conflicts and keep a recovery copy.",
+      "approach": "I compared each side with the previous sync, flagged competing edits and backed up newer local saves before a forced transfer. A companion Python watcher handles differences in save formats across four emulator cores.",
+      "check": "I tested conflicting changes, backups and exclusions for credentials and firmware. The watcher’s self-test used temporary files to check both directions and reject size mismatches.",
+      "tools": [
+        "Go",
+        "Python",
+        "rclone",
+        "Android"
+      ],
+      "examples": []
+    },
+    {
+      "id": "editor",
+      "name": "Map editor automation",
+      "category": "Developer tools",
+      "summary": "I connected a desktop map editor to automation tools while keeping changes reversible for the person editing the map.",
+      "approach": "I built a C# plugin for Ultimate Doom Builder and a Go server for the Model Context Protocol. They exchange supported operations over a local socket. A batch of edits shares an undo step and can roll back if an operation fails.",
+      "check": "I tested the Go bridge with malformed replies and large messages. A bad response has to end the pending request so the caller can report the failure.",
+      "tools": [
+        "C#",
+        "Go",
+        "JSON-RPC",
+        "MCP"
+      ],
+      "examples": []
+    },
+    {
+      "id": "registry",
+      "name": "Repository health reports",
+      "category": "Developer tools",
+      "summary": "I built a searchable inventory to find broken references and outdated documentation across a collection of repositories.",
+      "approach": "I indexed files, Git status and dependencies in SQLite. Separate views surface duplicate files, missing descriptions and references whose targets no longer exist.",
+      "check": "I used sample records in an in-memory database and checked that reports identified duplicates, flagged stale descriptions and pointed to the line with a broken reference.",
+      "tools": [
+        "SQLite",
+        "Git",
+        "Bash",
+        "Nix"
+      ],
+      "examples": []
+    },
+    {
+      "id": "display",
+      "name": "Multi-monitor configuration",
+      "category": "Desktop support",
+      "summary": "I built a layout generator for displays with different scales so I could preview a new arrangement before applying it.",
+      "approach": "I separated monitor settings from desktop rules and calculated positions from the display geometry. The generator turns JSON settings into Niri configuration and checks for conflicting definitions.",
+      "check": "I ran the validation and preview against my display profiles without rewriting the active desktop layout.",
+      "tools": [
+        "Linux",
+        "Bash",
+        "JSON",
+        "Wayland"
+      ],
+      "examples": []
+    },
+    {
+      "id": "arena",
+      "name": "Multiplayer connection tests",
+      "category": "Test automation",
+      "summary": "A multiplayer game can work on a developer’s machine while a new player is missing files. I built a test for both starting conditions.",
+      "approach": "My ChaosCore Arena harness starts a local server and runs a fresh client alongside a prepared client. Each process has a separate workspace and log so a failure can be traced to the player who experienced it.",
+      "check": "The test checks which map arrived on the fresh client, compares the messages each client received and verifies player counts when a third connection reaches a full match.",
+      "tools": [
+        "Python",
+        "Godot",
+        "Networking"
+      ],
+      "examples": []
+    },
+    {
+      "id": "settings",
+      "name": "Terminal settings editors",
+      "category": "Desktop support",
+      "summary": "I created settings menus for people who want to customize their terminal and shell without overwriting shared defaults.",
+      "approach": "I separated personal overrides from base settings. The Kitty editor stages changes, checks whether the file changed during editing and saves by renaming a prepared file. The shell editor validates key bindings.",
+      "check": "I tested concurrent file edits, invalid settings, broken bindings and whether unrelated customizations survived a save.",
+      "tools": [
+        "Go",
+        "Kitty",
+        "Zsh",
+        "JSON"
+      ],
+      "examples": []
+    },
+    {
+      "id": "updates",
+      "name": "Scheduled software updates",
+      "category": "Linux systems",
+      "summary": "I automated updates for two command-line development tools on a laptop that may be asleep at the scheduled time.",
+      "approach": "I used a persistent user timer and a bounded update command. A failure in the first updater still allows the second check to run, and the service reports a failure if either needs attention.",
+      "check": "I checked the timer status and the installed executables. The installer checks the requested version against the version available after installation.",
+      "tools": [
+        "systemd",
+        "Bash",
+        "Linux"
+      ],
+      "examples": []
+    },
+    {
+      "id": "orders",
+      "name": "Recovery after an API timeout",
+      "category": "Test automation",
+      "summary": "What if an order reaches a service but its confirmation never arrives? I simulated that failure in a paper trading client.",
+      "approach": "I recorded a pending request with a client ID before sending it. After a restart the client can look up the original request and block a duplicate while its status is unknown.",
+      "check": "I ran tests against a mock service that loses a response. They cover recovery across restarts, simultaneous submissions and a missing order that needs an explicit check.",
+      "tools": [
+        "Go",
+        "HTTP",
+        "Integration testing"
+      ],
+      "examples": []
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar data export",
+      "category": "Data & APIs",
+      "summary": "I turned local calendar collections into categorized JSON snapshots for other tools to read.",
+      "approach": "I expanded recurring events and wrote each snapshot through a temporary file so readers can keep using the previous version until the new export is ready.",
+      "check": "I tested a monthly event starting on January 31 in a leap year. The exporter placed the next occurrence on February 29.",
+      "tools": [
+        "Python",
+        "JSON",
+        "iCalendar"
+      ],
+      "examples": []
+    },
+    {
+      "id": "host-config",
+      "name": "NixOS configuration checks",
+      "category": "Linux systems",
+      "summary": "I built checks for shared Linux configurations so an incompatible machine role can be caught before deployment.",
+      "approach": "I described machine type, hardware and network responsibilities separately. Nix assertions check combinations when evaluating a host configuration, alongside reusable service modules.",
+      "check": "The rules require physical machines to declare a chassis and restrict infrastructure roles to eligible network profiles. A failed assertion explains which choice to change.",
+      "tools": [
+        "NixOS",
+        "Git",
+        "Linux"
+      ],
+      "examples": []
+    },
+    {
+      "id": "assistant",
+      "name": "Streaming AI client",
+      "category": "Data & APIs",
+      "summary": "I built a terminal client that handles interrupted answers and respects the user’s choice of AI provider.",
+      "approach": "I separated streaming response handling from conversation storage. Automatic selection can fall back to another provider, while a manual selection stays with the chosen provider.",
+      "check": "I tested stream errors, automatic fallback, manual selection and interrupted responses. The client keeps a cut-off answer out of saved conversation history.",
+      "tools": [
+        "Go",
+        "HTTP",
+        "Streaming APIs"
+      ],
+      "examples": []
+    },
+    {
+      "id": "builds",
+      "name": "Incremental build verification",
+      "category": "Test automation",
+      "summary": "A fast rebuild can ship stale files when a dependency is missing. I built a comparison test for the Hide and Seek mod.",
+      "approach": "The harness works on a temporary copy. It changes one input at a time, builds with the cache, then runs a clean build. It records which steps ran and compares the contents of four output packages.",
+      "check": "Seven scenarios cover unchanged inputs, scripts, map settings and build tools. The test flags both output differences and unexpected rebuilds.",
+      "tools": [
+        "Bash",
+        "Python",
+        "Build systems"
+      ],
+      "examples": []
+    },
+    {
+      "id": "docs",
+      "name": "Command-line documentation tools",
+      "category": "Developer tools",
+      "summary": "I built Rust command-line tools to start new shell utilities and generate a first draft of their documentation.",
+      "approach": "One tool reads reusable templates for Bash commands. A second scans source and generates Markdown or documentation stubs, including support for Rust, Go and Python.",
+      "check": "The tools produce editable source and documentation. A developer can review the generated sections alongside the code in a Git diff.",
+      "tools": [
+        "Rust",
+        "Bash",
+        "Markdown"
+      ],
+      "examples": []
+    },
+    {
+      "id": "tabs",
+      "name": "Workspace navigation",
+      "category": "Desktop support",
+      "summary": "I separated workspace groups from individual terminal tabs and made the desktop remember where I left off in each group.",
+      "approach": "I built two levels of navigation into Kitty’s tab bar. Switching groups restores the last focused session. A window with only local tabs keeps a single row.",
+      "check": "I ran Kitty in a virtual display and exercised mouse navigation, resizing, focus restoration and the single-row layout.",
+      "tools": [
+        "Python",
+        "Kitty",
+        "Xvfb"
+      ],
+      "examples": []
+    },
+    {
+      "id": "images",
+      "name": "Image caching for terminal apps",
+      "category": "Data & APIs",
+      "summary": "I worked on two everyday problems with visual catalogs. Reopening a list should reuse images, and a broken download should be recoverable.",
+      "approach": "For a shopping client I kept a thumbnail visible while a larger image loads and added a disk cache. For an achievement browser I tracked image placements so the same picture can appear twice after one transfer.",
+      "check": "I tested cache repairs, invalid image downloads, eviction and repeated placements. I also checked the browser sends an image again after the terminal clears its copy.",
+      "tools": [
+        "Go",
+        "Caching",
+        "Kitty"
+      ],
+      "examples": []
+    },
+    {
+      "id": "simulation",
+      "name": "Repeatable gameplay simulations",
+      "category": "Test automation",
+      "summary": "I built a way to compare Hide and Seek matches with the same starting conditions after changing a map or a rule.",
+      "approach": "The Godot runner uses a fixed simulation rate, an explicit random seed and configurable team sizes. I record results by match so multiple players on one team count as a single team outcome.",
+      "check": "The runner reports survivors and results at the rule deadline. A separate geometry checker for the original mod compares playable space with bot navigation data and flags growing gaps.",
+      "tools": [
+        "Godot",
+        "GDScript",
+        "Python"
+      ],
+      "examples": []
+    },
+    {
+      "id": "sidebar",
+      "name": "File previews inside tmux",
+      "category": "Developer tools",
+      "summary": "I built file navigation and preview panes that stay with the terminal window where a developer requested them.",
+      "approach": "I tied each sidebar to a server, window and side. I serialized preview requests for the same window so the file navigator and preview stay on the same file, and saved layout preferences for later sessions.",
+      "check": "I ran the lifecycle tests with separate tmux servers. They checked layout restoration, cleanup on one server without disturbing another and handling of popup windows.",
+      "tools": [
+        "Go",
+        "tmux",
+        "Yazi"
+      ],
+      "examples": []
+    },
+    {
+      "id": "audio",
+      "name": "Audio clip editor",
+      "category": "Developer tools",
+      "summary": "I built a terminal editor to preview and export short clips from a longer recording without retyping timestamps.",
+      "approach": "I drew a waveform from audio peaks, controlled mpv through its local interface and passed cut positions to FFmpeg for export.",
+      "check": "I ran the audio and interface tests, including waveform calculations, player controls and export arguments.",
+      "tools": [
+        "Go",
+        "FFmpeg",
+        "mpv",
+        "IPC"
+      ],
+      "examples": []
+    },
+    {
+      "id": "portfolio",
+      "name": "A privacy-aware résumé builder",
+      "category": "Developer tools",
+      "summary": "I built this website and printable résumé from the same reviewed text while keeping private career records off the web server.",
+      "approach": "I separated draft wording from approved descriptions and built an exporter that selects individual fields. A Go service embeds the public snapshot and Typst uses it to generate the PDF.",
+      "check": "I used fictional employer records to test that private fields stay out of the export. HTTP tests check the public routes and confirm direct requests for source records fail.",
+      "tools": [
+        "Python",
+        "TOML",
+        "Go",
+        "Typst"
+      ],
+      "examples": []
+    },
+    {
+      "id": "phone",
+      "name": "Phone connection diagnostics",
+      "category": "Desktop support",
+      "summary": "A desktop messaging client can look empty for several reasons. I designed the status display to tell users where a phone connection stopped.",
+      "approach": "I built a terminal client that talks to KDE Connect over D-Bus. It tracks service startup, device discovery and connection changes, retries connections and checks for duplicate messages.",
+      "check": "The interface distinguishes five states, including a service that has stopped, a service still starting and a known device that is offline. Each points to a different next step.",
+      "tools": [
+        "Python",
+        "D-Bus",
+        "KDE Connect",
+        "Textual"
+      ],
+      "examples": []
+    },
+    {
+      "id": "keymap",
+      "name": "Keyboard layer indicators",
+      "category": "Desktop support",
+      "summary": "I customized a programmable keyboard so the active set of shortcuts is visible without opening a settings window.",
+      "approach": "I wrote a custom C keymap for QMK on an SK71 Pro. Right Shift and the arrow keys move between a standard layout and two additional layers for desktop shortcuts.",
+      "check": "The keymap assigns each layer its own lighting color. The base layout uses cyan and the extra layouts use orange and gold.",
+      "tools": [
+        "C",
+        "QMK",
+        "Hardware"
+      ],
+      "examples": []
+    }
+  ],
+  "education": [
+    {
+      "school": "Lansing Community College",
+      "description": "Coursework in Python, Java, C#/.NET, SQL, Networking and Project Management",
+      "dates": "Through 2014"
+    },
+    {
+      "school": "Grand Ledge High School",
+      "description": "High School Diploma",
+      "dates": "2010"
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{if .Portfolio}}Technical projects · {{else if .Resume}}Résumé · {{end}}{{.Name}} · {{.Title}}</title>
+  <meta name="description" content="{{.Summary}}">
+  <link rel="canonical" href="https://theronstein.com/{{if .Resume}}resume{{else if .Portfolio}}projects{{end}}">
+  <meta property="og:url" content="https://theronstein.com/{{if .Resume}}resume{{else if .Portfolio}}projects{{end}}">
+  <meta property="og:title" content="{{.Name}} · {{.Title}}">
+  <meta property="og:description" content="{{.Summary}}">
+  <link rel="icon" href="/static/monogram.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="/static/manrope.woff2" type="font/woff2" crossorigin>
+  <script src="/static/site.js?v=7"></script>
+  {{if and .HasMusic (not .Resume)}}<script defer src="/static/player.js?v=2"></script>{{end}}
+  <link rel="stylesheet" href="/static/style.css?v=17">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top" tabindex="-1">
+  <div class="shell mast">
+    <a class="brand" href="/" aria-label="{{.Name}} home">
+      <span class="monogram" aria-hidden="true">
+        <svg viewBox="0 0 74 54">
+          <use href="/static/monogram.svg#t"/>
+          <use href="/static/monogram.svg#s"/>
+        </svg>
+      </span>
+      <span class="wordmark">{{.FirstName}} <span class="surname">{{.LastName}}</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/projects" {{if .Portfolio}}aria-current="page"{{end}}>Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/resume" {{if .Resume}}aria-current="page"{{end}}>Résumé</a>
+    </nav>
+    <div class="utilities">
+      {{if and .HasMusic (not .Resume)}}
+      <div id="player" role="group" aria-label="Music player" hidden>
+        <audio loop preload="none" data-src="/static/ambience.mp3"></audio>
+        <button id="music" aria-label="Background music" title="Play music" aria-pressed="false">
+          <svg class="play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5 16 10 5 16.5Z"/></svg>
+          <svg class="note" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" d="M6 15V5l11-2v10"/><ellipse cx="4" cy="15" rx="2" ry="1.6"/><ellipse cx="15" cy="13" rx="2" ry="1.6"/></svg>
+          <svg class="pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12m8-12v12"/></svg>
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button id="music-options" aria-controls="music-panel" aria-expanded="false" aria-label="Music controls" title="Volume and playback position">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+        </button>
+        <div id="music-panel" hidden>
+          <label for="volume">Volume <span id="level"></span></label>
+          <input id="volume" type="range" min="0" max="100" value="16">
+          <div id="timeline" hidden>
+            <label for="seek">Position <span id="elapsed"></span></label>
+            <input id="seek" type="range" min="0" value="0" step="0.1">
+          </div>
+        </div>
+        <span id="music-status" role="status"></span>
+      </div>
+      {{end}}
+      <button id="theme" aria-label="Dark mode" title="Toggle dark mode" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A9 9 0 0 1 9.7 3.4a9 9 0 1 0 10.9 10.9Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <a href="#contact" class="button outline" aria-label="Contact"><span>Contact</span> {{template "arrow"}}
+        <svg class="envelope" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 7 9-7"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+<main id="main">
+{{if .Portfolio}}
+  <section class="shell catalog">
+    <a class="back" href="/#systems">{{template "arrow"}} Back home</a>
+    <h1>Technical <span class="accent-title">projects</span></h1>
+    <div class="catalog-intro">
+      <p class="lead">My independent work in Linux support, automation and software development. Open a project to see how I solved the problem.</p>
+      <label class="project-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="project-search" type="search" aria-label="Search projects and tools" placeholder="Search projects and tools" autocomplete="off">
+      </label>
+    </div>
+    <section class="source-list" id="code" aria-labelledby="source-heading">
+      <h2 id="source-heading">{{template "github"}} Source code on GitHub</h2>
+      <div class="links">
+        <strong>Go websites</strong>
+        <a href="https://github.com/TheronStein/theronstein-site">This portfolio</a>
+        <a href="https://github.com/TheronStein/chaoscore-site">ChaosCore</a>
+        <a href="https://github.com/TheronStein/chaoscore-arena-site">Arena</a>
+        <a href="https://github.com/TheronStein/hide-and-seek-site">Hide and Seek</a>
+        <a href="https://github.com/TheronStein/renegades-site">Renegades</a>
+      </div>
+      <div class="links">
+        <strong>Doom mods</strong>
+        <a href="https://github.com/TheronStein/doom-hide-and-seek">Hide and Seek bots</a>
+        <a href="https://github.com/TheronStein/doom-riftstrike">Rift Strike</a>
+        <a href="https://github.com/TheronStein/ChaosCoreCTF">ChaosCoreCTF</a>
+      </div>
+    </section>
+    <div class="catalog-controls">
+      <div role="group" aria-label="Filter by field">
+        <button data-area="" aria-pressed="true">All</button>
+        {{range .Categories}}<button data-area="{{.}}" aria-pressed="false">{{.}}</button>{{end}}
+      </div>
+      <span role="status" id="result-count">{{len .Catalog}} projects</span>
+    </div>
+    <p id="no-results" hidden>No projects match these filters. <button>Clear filters</button></p>
+    <div class="catalog-list">
+      {{range .Catalog}}
+      <details id="{{.ID}}" class="story" data-category="{{.Category}}">
+        <summary>
+          <span class="story-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {{if eq .Category "Linux systems"}}<rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h1M6 17.5h1"/>
+              {{else if eq .Category "Desktop support"}}<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/>
+              {{else if eq .Category "Data & APIs"}}<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/>
+              {{else if eq .Category "Test automation"}}<path d="m3 6 2 2 4-5m-6 15 2 2 4-5M13 6h8m-8 12h8"/>
+              {{else}}<path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/>{{end}}
+            </svg>
+            {{.Category}}
+          </span>
+          <span class="story-copy">
+            <strong>{{.Name}}</strong>
+            <span>{{.Summary}}</span>
+            <span class="tools">{{range .Tools}}<span>{{.}}</span> {{end}}</span>
+          </span>
+          <span class="expand" aria-hidden="true"></span>
+        </summary>
+        <div class="story-body">
+          <h2>What I built</h2><p>{{.Approach}}</p>
+          <h2>Result</h2><p>{{.Check}}</p>
+          {{with .Examples}}
+          <table>
+            <thead><tr><th scope="col">Test case</th><th scope="col">Observed result</th></tr></thead>
+            <tbody>{{range .}}<tr><th scope="row">{{.Scenario}}</th><td>{{.Outcome}}</td></tr>{{end}}</tbody>
+          </table>
+          {{end}}
+          <div class="links">
+            <a href="#{{.ID}}" aria-label="Direct link to {{.Name}}">Direct link {{template "arrow"}}</a>
+            {{if eq .ID "hosting"}}<a href="/#projects">See the websites {{template "arrow"}}</a>
+            {{else if eq .ID "arena"}}<a href="https://arena.chaoscore.org/">ChaosCore Arena {{template "arrow"}}</a>
+            {{else if or (eq .ID "simulation") (eq .ID "builds")}}<a href="https://hns.chaoscore.org/">Hide and Seek {{template "arrow"}}</a>
+            {{else if eq .ID "portfolio"}}<a href="/resume">View résumé {{template "arrow"}}</a>{{end}}
+          </div>
+        </div>
+      </details>
+      {{end}}
+    </div>
+  </section>
+{{else if .Resume}}
+  <article class="shell resume">
+    <div class="resume-actions">
+      <a href="/" class="back">{{template "arrow"}} Back home</a>
+      <a class="button primary" href="/resume.pdf?v={{.PDFVersion}}" download="Theron-Steinbrecher-Resume.pdf">{{template "download"}} Download PDF</a>
+    </div>
+    <div class="resume-head">
+      {{template "heading" .}}
+      <p class="role">{{.Title}}</p>
+      <div class="links"><span>{{.Location}}</span><a href="mailto:{{.Email}}">{{.Email}}</a>
+        {{range .Links}}<a href="{{.URL}}">{{.Label}} {{template "arrow"}}</a>{{end}}
+      </div>
+      <p class="summary">{{.Summary}}</p>
+    </div>
+    <nav class="resume-index" aria-label="Résumé sections">
+      <a href="#work"><svg viewBox="0 0 26 24" aria-hidden="true"><rect x="1.5" y="6" width="23" height="16" rx="3"/><path d="M8 6V2h10v4M2 12q11 5 22 0M13 13v4"/></svg>Work<span> experience</span></a>
+      <a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-6m8 6V3m8 18V9"/></svg>Skills</a>
+      <a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Projects</a>
+      <a href="#education"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6m4-2v7"/></svg>Education</a>
+    </nav>
+    <section id="work"><h2>Work experience</h2>
+      {{range .Jobs}}
+      {{if .Roles}}{{template "additional" .}}{{else}}
+      <div class="entry">
+        <div><h3>{{.Title}}</h3><p>{{template "employer" .}}</p></div>
+        <span class="dates">{{.Dates}}</span>
+        {{template "bullets" .Bullets}}
+      </div>
+      {{end}}
+      {{end}}
+    </section>
+    <section id="skills"><h2>Technical skills</h2>
+      <dl>{{range .Skills}}<div><dt>{{.Label}}</dt><dd>{{range .Items}}<span>{{.}}</span>{{end}}</dd></div>{{end}}</dl>
+    </section>
+    <section id="projects"><h2>Independent projects</h2>
+      {{range .Projects}}<div class="entry"><h3><a href="/projects#{{.ID}}">{{.Name}} {{template "arrow"}}</a></h3>{{template "bullets" .Bullets}}</div>{{end}}
+      <a class="textlink" href="/projects">Explore all {{len .Catalog}} projects {{template "arrow"}}</a>
+    </section>
+    <section id="education"><h2>Education</h2>
+      {{range .Education}}<div class="entry"><div><h3>{{.School}}</h3><p>{{.Description}}</p></div><span class="dates">{{.Dates}}</span></div>{{end}}
+    </section>
+  </article>
+{{else}}
+  <div class="landscape">
+    <div class="intro shell">
+      <div class="hello">
+        <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+          {{.Location}} <span id="local-time"></span>
+        </p>
+        {{template "heading" .}}
+        <p class="role">{{.Title}}</p>
+        <p class="intro-text">I’ve diagnosed hospital camera outages on Linux and handled 30+ support requests a day for county staff. I also <a href="/projects">build tools in Go and Python</a> and make games with <a href="https://chaoscore.org/">ChaosCore</a>.</p>
+        <div class="hero-actions">
+          <a class="primary button" href="/resume">{{template "file"}} View résumé</a>
+          {{range .Links}}
+          <a class="social {{.Label}}" href="{{.URL}}" aria-label="{{.Label}}" title="{{.Label}}">
+            {{if eq .Label "GitHub"}}{{template "github"}}{{else}}{{template "linkedin"}}{{end}}
+          </a>
+          {{end}}
+        </div>
+      </div>
+      <div class="art">
+        <button class="sky-switch" aria-label="Night scene" aria-pressed="false" disabled></button>
+        <svg class="sky" viewBox="0 0 1402 1122" aria-hidden="true">
+          <path class="birds" d="M123 220q25-5 38 10 4-23 31-32M199 151q18-2 25 8 7-16 24-16M280 202q12-5 24 4 3-17 16-20"/>
+          <g class="stars">
+            <path d="M175 165l4 16 16 4-16 4-4 16-4-16-16-4 16-4zm976 119 3 12 12 3-12 3-3 12-3-12-12-3 12-3zM841 31l3 11 11 3-11 3-3 11-3-11-11-3 11-3z"/>
+            <circle cx="119" cy="277" r="3"/><circle cx="330" cy="100" r="3"/><circle cx="1260" cy="390" r="4"/>
+            <circle cx="254" cy="210" r="4"/><circle cx="992" cy="64" r="3"/><circle cx="1340" cy="204" r="3"/>
+          </g>
+        </svg>
+        <div class="cabin">
+          <img class="day" alt="A black cat on the deck of a woodland coding cabin, with a waterfall spilling over the edge of a rack server" width="1402" height="1122" src="/static/retreat-day.webp" fetchpriority="high">
+          <img class="night" alt="A cat outside a lantern-lit coding cabin, above a waterfall and a rack server glowing blue in the moonlight" width="1402" height="1122" src="/static/retreat-night.webp">
+        </div>
+        <svg class="lights" viewBox="0 0 1402 1122" aria-hidden="true">
+          <ellipse class="led" cx="985" cy="911" rx="4" ry="6"/>
+          <defs>
+            <radialGradient id="socket">
+              <stop offset=".24" stop-color="#152836"/>
+              <stop offset=".58" stop-color="#192837" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="glow">
+              <stop offset=".14" stop-color="#fff"/>
+              <stop offset=".22" stop-color="#87ffff"/>
+              <stop offset=".26" stop-color="#00ecff" stop-opacity=".9"/>
+              <stop offset=".56" stop-color="#00daff" stop-opacity=".4"/>
+              <stop offset="1" stop-color="#00baff" stop-opacity="0"/>
+            </radialGradient>
+            <g id="bass"><ellipse cx="983" cy="910" rx="20" ry="24"/><ellipse cx="1007.5" cy="900.3" rx="20" ry="24"/></g>
+            <g id="mids"><ellipse cx="956.5" cy="918.5" rx="20" ry="24"/><ellipse cx="1032.6" cy="891.5" rx="20" ry="24"/></g>
+            <g id="treble"><ellipse cx="928.2" cy="928.9" rx="20" ry="24"/><ellipse cx="1057.4" cy="882.5" rx="20" ry="24"/></g>
+          </defs>
+          <g class="rack">
+            <g fill="url(#socket)"><use href="#bass"/><use href="#mids"/><use href="#treble"/></g>
+            <g fill="url(#glow)">
+              <use href="#bass" data-hz="180"/>
+              <use href="#mids" data-hz="1800"/>
+              <use href="#treble" data-hz="9000"/>
+            </g>
+          </g>
+          <g class="reflections">
+            <path d="M560 661h60m-39 6h20"/>
+            <path d="M730 715h55m-38 7h21"/>
+            <path d="M855 737h42m-29 6h17"/>
+          </g>
+          <g class="fireflies">
+            <circle cx="390" cy="530" r="4"/>
+            <circle cx="610" cy="643" r="4"/>
+            <circle cx="1040" cy="596" r="4"/>
+            <circle cx="282" cy="448" r="4"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <section class="shell block projects" id="projects" aria-labelledby="project-heading">
+    <div class="section-head" id="systems">
+      <h2 id="project-heading"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 5V3h9l3 3h11v4M2 5v16h20l4-12H6L2 21"/></svg>Projects</h2>
+      <nav class="filters" aria-label="Project category">
+        <a href="#systems">Systems</a>
+        <a href="#projects">Websites</a>
+      </nav>
+    </div>
+    <div class="systems">{{range .Featured}}
+      <a class="site" href="/projects#{{.ID}}">
+        {{with .ID}}<svg class="diagram" viewBox="0 0 360 146" aria-hidden="true"><use href="/static/systems.svg?v=2#{{.}}"/></svg>{{end}}
+        <h3>{{.Name}} {{template "arrow"}}</h3><p>{{.Summary}}</p>
+      </a>
+    {{end}}</div>
+    <div class="sites">
+      {{range .Sites}}
+      <a class="site" href="{{.URL}}">
+        <div class="picture {{.Art}}"><img src="/static/{{.Art}}.webp" width="640" height="360" alt=""></div>
+        <h3>{{.Name}} {{template "arrow"}}</h3>
+        <p>{{.Description}}</p>
+      </a>
+      {{end}}
+    </div>
+    <a class="button outline more-projects" href="/projects">Explore all {{len .Catalog}} technical projects {{template "arrow"}}</a>
+  </section>
+  <section class="shell block experience" id="experience">
+    <div class="section-head">
+      <h2><svg viewBox="0 0 26 24" aria-hidden="true"><rect x="1.5" y="6" width="23" height="16" rx="3"/><path d="M8 6V2h10v4M2 12q11 5 22 0M13 13v4"/></svg>Experience</h2>
+      <a href="/resume" class="textlink">Full résumé {{template "arrow"}}</a>
+    </div>
+    {{range .Jobs}}
+    {{if .Roles}}{{template "additional" .}}{{else}}
+    <details open>
+      <summary><span class="dates">{{.Dates}}</span><span class="job">{{.Title}}<small>{{template "employer" .}}</small></span><span class="expand" aria-hidden="true"></span></summary>
+      {{template "bullets" .Bullets}}
+    </details>
+    {{end}}
+    {{end}}
+  </section>
+{{end}}
+</main>
+<footer id="contact">
+  <div class="shell">
+    <div class="contact">
+      <div><h2>Get in touch<span>.</span></h2>
+        <a id="email" href="mailto:{{.Email}}">{{.Email}}</a><button id="copy" hidden aria-live="polite">Copy email</button>
+      </div>
+      <div class="links">{{range .Links}}<a href="{{.URL}}">{{.Label}} {{template "arrow"}}</a>{{end}}</div>
+    </div>
+    <div class="fine"><span>© {{.Name}}</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+</body></html>
+
+{{define "heading"}}
+<h1>{{.FirstName}} <span class="surname">{{.LastName}}<svg class="flourish" viewBox="0 0 310 22" aria-hidden="true">
+  <defs><linearGradient id="ink" x2="1" y2="0">
+    <stop stop-color="#21c8da"/><stop offset=".55" stop-color="#3184ff"/><stop offset="1" stop-color="#7355fa"/>
+  </linearGradient></defs>
+  <path fill="url(#ink)" d="M2 18C80 2 224-7 303 9Q314 12 305 13C194 6 82 14 4 21Q-2 21 2 18Z"/>
+</svg></span></h1>
+{{end}}
+
+{{define "arrow"}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>{{end}}
+{{define "file"}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></svg>{{end}}
+{{define "download"}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>{{end}}
+{{define "bullets"}}<ul>{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+{{define "github"}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.5 11.5 0 0 0-3.63 22.42c.58.1.79-.25.79-.56v-2.14c-3.22.7-3.9-1.36-3.9-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.97.1-.75.4-1.27.73-1.56-2.57-.3-5.27-1.29-5.27-5.72 0-1.27.45-2.3 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.8 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08.75.82 1.2 1.85 1.2 3.12 0 4.44-2.71 5.42-5.29 5.71.41.36.79 1.07.79 2.16v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .75Z"/></svg>{{end}}
+{{define "linkedin"}}<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2M5 9v10h3V9zm-.25-3a1.75 1.75 0 1 0 3.5 0 1.75 1.75 0 0 0-3.5 0M10 9v10h3v-5.5c0-3 3.5-3 3.5 0V19H20v-6q0-4.3-3.6-4.3-2.3 0-3.4 1.8V9Z"/></svg>{{end}}
+
+{{define "employer"}}{{.Company}}{{with .Client}} · {{.}} assignment{{end}}{{with .Location}} <span class="workplace">{{.}}</span>{{end}}{{end}}
+
+{{define "additional"}}
+<details class="additional" id="food-service">
+  <summary><span class="dates">{{.Dates}}</span><span class="job">{{.Title}}<small>{{len .Roles}} roles in Michigan and Texas</small></span><span class="expand" aria-hidden="true"></span></summary>
+  <div class="history">
+    {{range .Roles}}<div class="position">
+      <span class="dates">{{.Dates}}</span>
+      <div><h3>{{.Company}}</h3><strong>{{.Title}}</strong>{{template "bullets" .Bullets}}</div>
+    </div>{{end}}
+  </div>
+</details>
+{{end}}

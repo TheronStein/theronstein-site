@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 200" preserveAspectRatio="none">
+  <defs>
+    <path id="pine" d="M0-100L-8-75-4-77-13-58-7-61-17-40-10-44-22-21-14-25-26-5-3-10-2 0H2L3-10 25-5 14-25 21-21 10-45 17-40 7-61 13-58 4-77 8-75Z"/>
+    <g id="grove">
+      <use href="#pine" transform="translate(-54) scale(.52 .57)"/>
+      <use href="#pine" transform="translate(-31) scale(.81 .88)"/>
+      <use href="#pine" transform="translate(-11) scale(.57 .6)"/>
+      <use href="#pine" transform="translate(10) scale(1.05 1.14)"/>
+      <use href="#pine" transform="translate(39) scale(.71)"/>
+      <use href="#pine" transform="translate(58) scale(.42 .48)"/>
+    </g>
+    <g id="ridge">
+      <use href="#grove" transform="translate(0 0) scale(.52 .5)"/>
+      <use href="#grove" transform="translate(48 3) scale(-.34 .36)"/>
+      <use href="#grove" transform="translate(93 -2) scale(.47 .4)"/>
+      <use href="#grove" transform="translate(142) scale(-.52 .6)"/>
+      <use href="#grove" transform="translate(197 3) scale(.42 .36)"/>
+    </g>
+  </defs>
+  <g opacity=".28">
+    <path d="M0 97Q94 124 171 136T346 138Q463 115 533 101C603 90 623 72 673 76S798 103 863 100Q943 101 1030 68T1185 79Q1298 94 1440 43V200H0Z"/>
+    <use href="#ridge" transform="translate(479 113) scale(.68 .3) rotate(-18)"/>
+    <use href="#ridge" transform="translate(620 85) scale(.65 .36) rotate(5)"/>
+    <use href="#ridge" transform="translate(1230 99) scale(1 .5) rotate(-18)"/>
+  </g>
+  <g opacity=".42">
+    <path d="M0 120C163 168 253 135 389 141S591 155 729 110Q811 84 936 126T1197 118L1440 95V200H0Z"/>
+    <use href="#ridge" transform="translate(624 144) scale(.82 .6) rotate(-15)"/>
+    <use href="#ridge" transform="translate(768 113) scale(.8 .47) rotate(6)"/>
+    <use href="#ridge" transform="translate(1324 111) scale(.72 .94) rotate(-9)"/>
+  </g>
+  <path d="M0 132Q134 176 271 179C429 184 474 138 621 166S815 188 978 163C1079 147 1166 160 1274 136L1440 115V200H0Z"/>
+  <use href="#grove" transform="translate(11 159) scale(1.1 1.22)"/>
+  <use href="#grove" transform="translate(74 165) scale(-.63 .72)"/>
+  <use href="#ridge" transform="translate(117 173) scale(.68 .42) rotate(8)"/>
+  <use href="#ridge" transform="translate(442 176) scale(.73 .45)"/>
+  <use href="#ridge" transform="translate(557 177) scale(.6 .43) rotate(9)"/>
+  <use href="#ridge" transform="translate(1101 168) scale(.73 .7) rotate(-7)"/>
+  <use href="#grove" transform="translate(1284 151) scale(.69 .74)"/>
+  <use href="#grove" transform="translate(1357 148) scale(-.98 1.05)"/>
+  <use href="#grove" transform="translate(1425 144) scale(1.18 1.24)"/>
+</svg>

@@ -1,0 +1,10 @@
+# .gitignore
+# System: theronstein-site
+/.direnv/
+/result
+/result-*
+/theronstein-site
+__pycache__/
+*.toml
+.env
+/static/ambience.mp3
