@@ -1,9 +1,9 @@
 {
   "name": "Theron Steinbrecher",
-  "title": "Technical Support Specialist",
+  "title": "Technical Support Specialist | Independent Software Developer",
   "location": "Nashville, MI",
   "email": "Theron.Stein@gmail.com",
-  "summary": "I troubleshoot Linux and Windows systems for healthcare, government and hosting customers. I’ve diagnosed hospital camera outages over SSH, handled 30+ daily support requests for county staff and documented fixes for other technicians. I also build Linux tools in Go and Python.",
+  "summary": "I troubleshoot Linux and Windows systems for healthcare, government and web hosting customers. I’ve diagnosed hospital camera outages over SSH and handled 30+ support requests a day for county staff. My independent work includes five Go websites, a Linux network diagnostic tool and Python tests for game AI.",
   "links": [
     {
       "label": "LinkedIn",
@@ -271,35 +271,38 @@
   ],
   "projects": [
     {
-      "name": "Linux web hosting",
+      "name": "Go websites on Linux",
       "id": "hosting",
       "bullets": [
-        "Deployed five Go sites with NixOS and systemd. Fixed a hostname routing error in Nginx and verified each site over HTTPS."
-      ]
-    },
-    {
-      "name": "Terminal workspace recovery",
-      "id": "workspaces",
-      "bullets": [
-        "Built a Go workspace picker that retains sessions during timeouts. Tested it with Python and two tmux servers using identical session names."
-      ]
+        "Built and deployed five Go websites on NixOS. Fixed a routing error in Nginx and verified that each hostname served the correct page over HTTPS."
+      ],
+      "repository": "chaoscore-site"
     },
     {
       "name": "Network diagnostics",
       "id": "connections",
       "bullets": [
-        "Matched TCP and UDP sockets to Linux processes in Go and stored connection history in SQLite. Tested IPv4 and IPv6 parsing with sample records."
+        "Built a Go tool that identifies which Linux process opened a TCP or UDP connection and saves its history in SQLite. Tested IPv4, IPv6 and malformed input."
       ]
+    },
+    {
+      "name": "Hide and Seek bot navigation",
+      "id": "doom-navigation",
+      "bullets": [
+        "Developed bot navigation for Doom Hide and Seek. All 3,000 routes in a repeatable Python test reached their destinations on a test map without loops or missing links."
+      ],
+      "repository": "doom-hide-and-seek"
     }
   ],
   "catalog": [
     {
       "id": "hosting",
-      "name": "Linux web hosting",
+      "name": "Go websites on Linux",
       "category": "Linux systems",
       "summary": "I host five Go websites on NixOS. When one address opened the wrong site, I traced the request through Nginx and corrected the routing.",
       "approach": "I packaged each site as a separate systemd service. I gave each site an explicit hostname and changed the default route to reject unmatched requests. Each service runs under its own identity with limited write access.",
       "check": "I checked the page content at the affected address, then verified all five services and their public HTTPS health checks. A successful status code alone would have missed the original problem.",
+      "repository": "chaoscore-site",
       "tools": [
         "NixOS",
         "Nginx",
@@ -376,6 +379,87 @@
         {
           "scenario": "Malformed row before valid data",
           "outcome": "Skipped the bad row and kept the following socket record."
+        }
+      ]
+    },
+    {
+      "id": "doom-navigation",
+      "name": "Hide and Seek bot navigation",
+      "category": "Game development",
+      "summary": "I built a route planner for Doom bots and a Python test that checks 3,000 trips across a small test map.",
+      "approach": "My Python tools read the level geometry, divide the floor into regions and build movement tables. The bots use those tables to navigate in the game. A second tool checks for reachable areas the planner missed.",
+      "check": "I generated a simple room with four walls and a fixed set of start and goal pairs. All 3,000 trips reached their destinations. The check covers this test room, so I can isolate routing errors before testing more complex maps.",
+      "repository": "doom-hide-and-seek",
+      "tools": [
+        "Python",
+        "Doom",
+        "ACS",
+        "Zandronum",
+        "Pathfinding"
+      ],
+      "examples": [
+        {
+          "scenario": "Generated test room",
+          "outcome": "96 reachable cells across four regions."
+        },
+        {
+          "scenario": "3,000 repeatable routes",
+          "outcome": "All arrived without loops or missing links."
+        },
+        {
+          "scenario": "Independent floor coverage check",
+          "outcome": "No uncovered floor in the test room."
+        }
+      ]
+    },
+    {
+      "id": "rift-strike",
+      "name": "Rift Strike strategy bots",
+      "category": "Game development",
+      "summary": "I wrote the systems that let Rift Strike bots decide when to buy units, invest in income or counter an opposing army.",
+      "approach": "I defined opening moves in TOML and built a Python compiler that checks unit names and packs each order into an integer. The game reads those orders as each wave starts. A separate report compares purchases, army sizes and income.",
+      "check": "I checked the opening moves and compiled the game logic with Zandronum ACC. The public tests use stand-ins for properties supplied by the game engine. They verify the rules and compiler limits without starting a match.",
+      "repository": "doom-riftstrike",
+      "tools": [
+        "Python",
+        "Doom",
+        "ACS",
+        "TOML",
+        "Zandronum"
+      ],
+      "examples": [
+        {
+          "scenario": "Build order checks",
+          "outcome": "Decoded 90 purchases across 21 openings."
+        },
+        {
+          "scenario": "Map variable budget",
+          "outcome": "Used 124 of the 128 slots available."
+        }
+      ]
+    },
+    {
+      "id": "chaoscorectf",
+      "name": "ChaosCoreCTF map verification",
+      "category": "Game development",
+      "summary": "I designed two maps for a collaborative capture-the-flag project and used Python to compare map data from two builds.",
+      "approach": "I compared the September 2019 archive with an April 2022 working file. The verifier checks the size of each record and follows the links between vertices, lines and sectors. It compares map contents independently of their slot names.",
+      "check": "The comparison identified a duplicate map and three missing map references in the 2022 file. I documented the differences and preserved the original archive.",
+      "repository": "ChaosCoreCTF",
+      "tools": [
+        "Python",
+        "Doom",
+        "Binary file parsing",
+        "Level design"
+      ],
+      "examples": [
+        {
+          "scenario": "2019 archive",
+          "outcome": "54 distinct maps in 54 slots."
+        },
+        {
+          "scenario": "April 2022 working file",
+          "outcome": "46 distinct maps in 47 slots. CORE43 and CORE44 match."
         }
       ]
     },
@@ -734,6 +818,7 @@
       "summary": "I built this website and printable résumé from the same reviewed text while keeping private career records off the web server.",
       "approach": "I separated draft wording from approved descriptions and built an exporter that selects individual fields. A Go service embeds the public snapshot and Typst uses it to generate the PDF.",
       "check": "I used fictional employer records to test that private fields stay out of the export. HTTP tests check the public routes and confirm direct requests for source records fail.",
+      "repository": "theronstein-site",
       "tools": [
         "Python",
         "TOML",

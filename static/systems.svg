@@ -74,4 +74,16 @@
     <path d="M180 33q15 10 34 13v22q0 29-34 46" fill="#7651dd" opacity=".42"/>
     <path d="m163 71 11 11 24-26" fill="none" stroke="#adfff9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
+  <g id="doom-navigation">
+    <use href="#panel"/>
+    <rect x="62" y="19" width="236" height="108" rx="9" fill="url(#glass)" stroke="#9484ea"/>
+    <path d="M78 35h53v11H90v27H78zm28 57h26V63h45v12h-33v29h-38zm48-57h56v36h-12V47h-44zm14 57h57v21h-12v-9h-45zm66-57h12v48h38v12h-50z" fill="url(#amethyst)" stroke="#b9affc" stroke-linejoin="round"/>
+    <path d="M84 103h14V82h22V55h67v28h35V55h42" fill="none" stroke="#59fff0" stroke-width="8" opacity=".14"/>
+    <path d="M84 103h14V82h22V55h67v28h35V55h42" fill="none" stroke="#73fff0" stroke-width="2.6" stroke-dasharray="5 3"/>
+    <g fill="#e2ffff" stroke="#72fdec" stroke-width="2">
+      <circle cx="84" cy="103" r="5"/><circle cx="120" cy="55" r="3"/><circle cx="187" cy="83" r="3"/><circle cx="222" cy="55" r="3"/>
+    </g>
+    <path d="M266 64V33" stroke="#e9fdff" stroke-width="3"/>
+    <path d="M267 33l18 7-18 7z" fill="#ffb861" stroke="#ffe2b5"/>
+  </g>
 </svg>

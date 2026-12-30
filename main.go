@@ -39,9 +39,9 @@ type job struct {
 }
 
 type story struct {
-	ID, Name, Category, Summary, Approach, Check string
-	Tools                                        []string
-	Examples                                     []struct{ Scenario, Outcome string }
+	ID, Name, Category, Summary, Approach, Check, Repository string
+	Tools                                                    []string
+	Examples                                                 []struct{ Scenario, Outcome string }
 }
 
 type profile struct {
@@ -53,8 +53,8 @@ type profile struct {
 		Items []string
 	}
 	Projects []struct {
-		Name, ID string
-		Bullets  []string
+		Name, ID, Repository string
+		Bullets              []string
 	}
 	Catalog   []story
 	Education []struct{ School, Description, Dates string }
@@ -62,6 +62,7 @@ type profile struct {
 
 type page struct {
 	profile
+	Headline                    []string
 	FirstName, LastName         string
 	Sites                       []site
 	Resume, Portfolio, HasMusic bool
@@ -94,6 +95,7 @@ func handler() (http.Handler, error) {
 	first, last, _ := strings.Cut(person.Name, " ")
 	_, musicErr := fs.Stat(files, "static/ambience.mp3")
 	content := page{
+		Headline: strings.Split(person.Title, " | "),
 		HasMusic: musicErr == nil,
 		profile:  person, FirstName: first, LastName: last, Sites: sites,
 		PDFVersion: fmt.Sprintf("%x", sha256.Sum256(pdf))[:16],
@@ -109,7 +111,7 @@ func handler() (http.Handler, error) {
 	}
 	for _, featured := range person.Projects {
 		item, found := byID[featured.ID]
-		if !found || item.Name != featured.Name {
+		if !found || item.Name != featured.Name || item.Repository != featured.Repository {
 			return nil, fmt.Errorf("unmatched project %q", featured.ID)
 		}
 		content.Featured = append(content.Featured, item)

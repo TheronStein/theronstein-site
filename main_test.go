@@ -62,7 +62,22 @@ func TestPublicSite(t *testing.T) {
 		if regexp.MustCompile(`(?i)/home/|~/|\.toml\b|#ZgotmplZ|<no value>|\bghoul[\s._-]*slayer\b|\balex[\s._-]*max\b|\bvault\.`).MatchString(body) {
 			t.Errorf("unexpected text in %s", route)
 		}
+		if route != "/projects" {
+			for _, role := range []string{"Technical Support Specialist", "Independent Software Developer"} {
+				if !strings.Contains(body, "<span>"+role+"</span>") {
+					t.Errorf("%s missing headline role %q", route, role)
+				}
+			}
+			if !strings.Contains(body, `href="/projects#code"`) {
+				t.Errorf("%s missing code collection", route)
+			}
+		}
 		if route == "/projects" {
+			for _, id := range []string{"doom-navigation", "rift-strike", "chaoscorectf"} {
+				if !strings.Contains(body, `<details id="`+id+`"`) {
+					t.Errorf("missing game project %s", id)
+				}
+			}
 			for _, repo := range []string{"theronstein-site", "chaoscore-site", "chaoscore-arena-site", "hide-and-seek-site", "renegades-site", "doom-hide-and-seek", "doom-riftstrike", "ChaosCoreCTF"} {
 				if !strings.Contains(body, `href="https://github.com/TheronStein/`+repo+`"`) {
 					t.Errorf("missing public source for %s", repo)
@@ -77,6 +92,9 @@ func TestPublicSite(t *testing.T) {
 				}
 				if strings.Count(body, `<details id="`+item.ID+`"`) != 1 {
 					t.Errorf("missing or duplicate project %q", item.ID)
+				}
+				if item.Repository != "" && strings.Count(body, `href="https://github.com/TheronStein/`+item.Repository+`"`) < 2 {
+					t.Errorf("missing repository link in %s", item.ID)
 				}
 				for _, example := range item.Examples {
 					if !strings.Contains(html.UnescapeString(body), example.Scenario) || !strings.Contains(html.UnescapeString(body), example.Outcome) {
@@ -123,7 +141,7 @@ func TestPublicSite(t *testing.T) {
 				t.Fatal(err)
 			}
 			for _, project := range data.Projects {
-				if project.ID != "" && (!strings.Contains(body, `href="/static/systems.svg?v=2#`+project.ID+`"`) ||
+				if project.ID != "" && (!strings.Contains(body, `href="/static/systems.svg?v=3#`+project.ID+`"`) ||
 					!strings.Contains(string(diagrams), `id="`+project.ID+`"`)) {
 					t.Errorf("broken diagram for %s", project.Name)
 				}

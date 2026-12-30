@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{if .Portfolio}}Technical projects · {{else if .Resume}}Résumé · {{end}}{{.Name}} · {{.Title}}</title>
-  <meta name="description" content="{{.Summary}}">
+  <meta name="description" content="{{if .Portfolio}}Explore my development work, including Go websites, Linux network diagnostics, Python tests and Doom bot navigation. Browse the code and test results.{{else}}{{.Summary}}{{end}}">
   <link rel="canonical" href="https://theronstein.com/{{if .Resume}}resume{{else if .Portfolio}}projects{{end}}">
   <meta property="og:url" content="https://theronstein.com/{{if .Resume}}resume{{else if .Portfolio}}projects{{end}}">
-  <meta property="og:title" content="{{.Name}} · {{.Title}}">
-  <meta property="og:description" content="{{.Summary}}">
+  <meta property="og:title" content="{{if .Portfolio}}Technical projects · {{.Name}}{{else}}{{.Name}} · {{.Title}}{{end}}">
+  <meta property="og:description" content="{{if .Portfolio}}Explore my development work, including Go websites, Linux network diagnostics, Python tests and Doom bot navigation. Browse the code and test results.{{else}}{{.Summary}}{{end}}">
   <link rel="icon" href="/static/monogram.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="/static/manrope.woff2" type="font/woff2" crossorigin>
   <script src="/static/site.js?v=7"></script>
   {{if and .HasMusic (not .Resume)}}<script defer src="/static/player.js?v=2"></script>{{end}}
-  <link rel="stylesheet" href="/static/style.css?v=17">
+  <link rel="stylesheet" href="/static/style.css?v=18">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -73,7 +73,7 @@
     <a class="back" href="/#systems">{{template "arrow"}} Back home</a>
     <h1>Technical <span class="accent-title">projects</span></h1>
     <div class="catalog-intro">
-      <p class="lead">My independent work in Linux support, automation and software development. Open a project to see how I solved the problem.</p>
+      <p class="lead">I build Linux tools, web applications and games. Explore {{len .Catalog}} projects below, with source code for five Go websites and three Doom projects.</p>
       <label class="project-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         <input id="project-search" type="search" aria-label="Search projects and tools" placeholder="Search projects and tools" autocomplete="off">
@@ -136,6 +136,7 @@
           {{end}}
           <div class="links">
             <a href="#{{.ID}}" aria-label="Direct link to {{.Name}}">Direct link {{template "arrow"}}</a>
+            {{if .Repository}}<a href="https://github.com/TheronStein/{{.Repository}}">Source on GitHub {{template "arrow"}}</a>{{end}}
             {{if eq .ID "hosting"}}<a href="/#projects">See the websites {{template "arrow"}}</a>
             {{else if eq .ID "arena"}}<a href="https://arena.chaoscore.org/">ChaosCore Arena {{template "arrow"}}</a>
             {{else if or (eq .ID "simulation") (eq .ID "builds")}}<a href="https://hns.chaoscore.org/">Hide and Seek {{template "arrow"}}</a>
@@ -154,9 +155,10 @@
     </div>
     <div class="resume-head">
       {{template "heading" .}}
-      <p class="role">{{.Title}}</p>
+      {{template "headline" .}}
       <div class="links"><span>{{.Location}}</span><a href="mailto:{{.Email}}">{{.Email}}</a>
         {{range .Links}}<a href="{{.URL}}">{{.Label}} {{template "arrow"}}</a>{{end}}
+        <a href="/projects#code">Project portfolio {{template "arrow"}}</a>
       </div>
       <p class="summary">{{.Summary}}</p>
     </div>
@@ -180,8 +182,14 @@
     <section id="skills"><h2>Technical skills</h2>
       <dl>{{range .Skills}}<div><dt>{{.Label}}</dt><dd>{{range .Items}}<span>{{.}}</span>{{end}}</dd></div>{{end}}</dl>
     </section>
-    <section id="projects"><h2>Independent projects</h2>
-      {{range .Projects}}<div class="entry"><h3><a href="/projects#{{.ID}}">{{.Name}} {{template "arrow"}}</a></h3>{{template "bullets" .Bullets}}</div>{{end}}
+    <section id="projects"><h2>Independent software projects</h2>
+      {{range .Projects}}
+      <div class="entry">
+        <h3><a href="/projects#{{.ID}}">{{.Name}} {{template "arrow"}}</a></h3>
+        {{if .Repository}}<a class="textlink" href="https://github.com/TheronStein/{{.Repository}}">View source {{template "arrow"}}</a>{{end}}
+        {{template "bullets" .Bullets}}
+      </div>
+      {{end}}
       <a class="textlink" href="/projects">Explore all {{len .Catalog}} projects {{template "arrow"}}</a>
     </section>
     <section id="education"><h2>Education</h2>
@@ -196,10 +204,11 @@
           {{.Location}} <span id="local-time"></span>
         </p>
         {{template "heading" .}}
-        <p class="role">{{.Title}}</p>
-        <p class="intro-text">I’ve diagnosed hospital camera outages on Linux and handled 30+ support requests a day for county staff. I also <a href="/projects">build tools in Go and Python</a> and make games with <a href="https://chaoscore.org/">ChaosCore</a>.</p>
+        {{template "headline" .}}
+        <p class="intro-text">I’ve diagnosed hospital camera outages over SSH and handled 30+ daily support requests for county staff. I also run <a href="/projects#hosting">five Go websites</a> and build <a href="/projects#doom-navigation">navigation tools for game bots</a> in Python.</p>
         <div class="hero-actions">
           <a class="primary button" href="/resume">{{template "file"}} View résumé</a>
+          <a class="outline button code-action" href="/projects#code">View code {{template "arrow"}}</a>
           {{range .Links}}
           <a class="social {{.Label}}" href="{{.URL}}" aria-label="{{.Label}}" title="{{.Label}}">
             {{if eq .Label "GitHub"}}{{template "github"}}{{else}}{{template "linkedin"}}{{end}}
@@ -266,13 +275,13 @@
     <div class="section-head" id="systems">
       <h2 id="project-heading"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 5V3h9l3 3h11v4M2 5v16h20l4-12H6L2 21"/></svg>Projects</h2>
       <nav class="filters" aria-label="Project category">
-        <a href="#systems">Systems</a>
+        <a href="#systems">Featured</a>
         <a href="#projects">Websites</a>
       </nav>
     </div>
     <div class="systems">{{range .Featured}}
       <a class="site" href="/projects#{{.ID}}">
-        {{with .ID}}<svg class="diagram" viewBox="0 0 360 146" aria-hidden="true"><use href="/static/systems.svg?v=2#{{.}}"/></svg>{{end}}
+        {{with .ID}}<svg class="diagram" viewBox="0 0 360 146" aria-hidden="true"><use href="/static/systems.svg?v=3#{{.}}"/></svg>{{end}}
         <h3>{{.Name}} {{template "arrow"}}</h3><p>{{.Summary}}</p>
       </a>
     {{end}}</div>
@@ -316,6 +325,7 @@
 </footer>
 </body></html>
 
+{{define "headline"}}<p class="role">{{range .Headline}}<span>{{.}}</span> {{end}}</p>{{end}}
 {{define "heading"}}
 <h1>{{.FirstName}} <span class="surname">{{.LastName}}<svg class="flourish" viewBox="0 0 310 22" aria-hidden="true">
   <defs><linearGradient id="ink" x2="1" y2="0">

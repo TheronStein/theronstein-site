@@ -9,7 +9,7 @@
 #let mono = "DejaVu Sans Mono"
 #let email = profile.at("email", default: "")
 
-#set document(title: profile.name + " — Résumé", author: profile.name, date: none)
+#set document(title: profile.name + " | " + profile.title, author: profile.name, date: none)
 #set page(
   paper: "us-letter",
   margin: (x: 48pt, top: 46pt, bottom: 55pt),
@@ -39,7 +39,7 @@
 #let prose(value) = value.replace(regex(" ([^ ]+)$"), m => "\u{a0}" + m.captures.first())
 
 #let entry(name, dates: none, subtitle: none, body) = block(
-  width: 100%, breakable: false, above: 15pt, below: 0pt,
+  width: 100%, breakable: false, above: 13pt, below: 0pt,
 )[
   #text(size: 14pt, weight: "bold", name)
   #if dates != none {
@@ -57,16 +57,32 @@
 #heading(level: 1, profile.name)
 #text(size: 15pt, fill: blue, weight: "semibold", profile.title)
 #v(10pt)
+#let portfolio = "https://theronstein.com/projects"
 #let contacts = (text(profile.location),)
 #if email != none and email != "" {
   contacts.push(link("mailto:" + email, email))
 }
-#for item in profile.links {
-  contacts.push(link(item.url, item.url.replace(regex("^https?://(www\.)?|/$"), "")))
-}
+#contacts.push(link("https://theronstein.com", "theronstein.com"))
 #text(size: 10.5pt, fill: slate, contacts.join([#h(5pt)·#h(5pt)]))
+#v(5pt)
+#let online = ()
+#for item in profile.links {
+  online.push(link(item.url, item.url.replace(regex("^https?://(www\.)?|/$"), "")))
+}
+#text(size: 10.5pt, fill: slate, online.join([#h(5pt)·#h(5pt)]))
 #v(15pt)
 #prose(profile.summary)
+
+#let studies() = [
+== Independent software projects
+#link(portfolio, [Explore all #profile.catalog.len() projects at theronstein.com/projects])
+#for project in profile.projects {
+  let repo = if "repository" in project {
+    link("https://github.com/TheronStein/" + project.repository, "GitHub / " + project.repository)
+  }
+  entry(link(portfolio + "#" + project.id, project.name), dates: repo, list(..project.bullets.map(prose)))
+}
+]
 
 == Work experience
 #set list(spacing: 6pt)
@@ -74,6 +90,7 @@
   if "roles" in job {
     entry(job.title, dates: job.dates, [Kitchen and meat counter roles in Michigan and Texas.])
     pagebreak()
+    studies()
     heading(level: 2, [Earlier experience])
     continue
   }
@@ -99,13 +116,6 @@
       prose(group.items.join(", ")),
     )
   ]
-}
-
-== Independent projects
-#let portfolio = "https://theronstein.com/projects"
-#link(portfolio, [View all #profile.catalog.len() projects at theronstein.com/projects])
-#for project in profile.projects {
-  entry(link(portfolio + "#" + project.id, project.name), list(..project.bullets.map(prose)))
 }
 
 == Education
